@@ -1,6 +1,6 @@
 {
-  "name": "공부방",
-  "short_name": "공부방",
+  "name": "단단연필",
+  "short_name": "단단연필",
   "lang": "ko",
   "id": "./",
   "start_url": "./",
@@ -12,6 +12,6 @@
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
