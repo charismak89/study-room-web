@@ -10,8 +10,34 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-D2F9Z90Z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DlZDAc1m.css">
+    <!-- 잠깐 쉬는 화면(#oops). 묶음 파일이 깨지거나 켜지다 멈춰도 뜨게 모양과 코드를 여기에 둔다(docs/specs/2026-12-27-moonshot-base.md PR 가의 2).
+         과목을 하다 난 오류도 같은 그림을 쓴다(home/oops.js). 색은 base.css 값이고, 그 파일이 없을 때만 뒤의 값을 쓴다 -->
+    <style>.oops:not([hidden]){min-height:calc(100vh - 120px);font-family:var(--display,system-ui, sans-serif);color:var(--fg,#2c2f45);text-align:center;align-content:center;justify-items:center;gap:24px;display:grid}.oops svg{width:300px;max-width:60vw}.oops h1{word-break:keep-all;margin:0;font-size:44px;font-weight:400}.oops button{min-width:260px;min-height:88px;font:inherit;color:var(--go-fg,#2c2f45);background:var(--go,#ffd24a);border-radius:var(--radius,22px);border:0;padding:0 32px;font-size:34px}</style>
+    <script>
+      ;(() => {
+        // 켜지기 전(main.js가 __studyRoomReady를 세우기 전)에 난 오류만 본다. 켜진 뒤의 오류는 crash.js와 home.js가 맡는다
+        const show = () => {
+          const oops = document.getElementById('oops')
+          if (window.__studyRoomReady || !oops) return
+          const app = document.getElementById('app')
+          app.replaceChildren()
+          app.style.display = 'none' // 빈 자리도 화면 높이만큼 차지해서, 그대로 두면 쉬는 화면이 그 아래로 밀려 안 보인다
+          oops.hidden = false
+          oops.querySelector('button').onclick = () => location.reload()
+        }
+        const stopped = (e) => {
+          // 그림이나 글꼴을 못 읽은 것은 넘어간다. 화면 코드를 못 읽었거나 돌다가 멈춘 것만 본다
+          if (e.target instanceof Element && e.target.tagName !== 'SCRIPT') return
+          if (/ResizeObserver loop/.test(e.message || '')) return
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show)
+          else show()
+        }
+        addEventListener('error', stopped, true)
+        addEventListener('unhandledrejection', stopped)
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-D8DoPrk6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQtQuH2X.css">
     <style>/* 세로로 들면 안내만 보여 준다. 하던 화면은 뒤에 그대로 있다 */
 .guest-turn { display: none; }
 @media (orientation: portrait) {
@@ -37,7 +63,27 @@
   </head>
   <body>
     <!-- 홈과 모듈 화면을 이 자리에 바꿔 끼운다. 페이지를 옮기지 않는다. -->
-    <main id="app"></main>
+    <main id="app"></main>
+    <section id="oops" class="oops" hidden>
+      <!-- 자는 몽당연필 -->
+      <svg viewBox="0 0 300 150" aria-hidden="true">
+        <g transform="rotate(-6 150 95)" stroke="#2c2f45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="28" y="66" width="34" height="58" rx="14" fill="#ffa3bf" />
+          <rect x="58" y="66" width="18" height="58" fill="#cdd5e6" />
+          <rect x="76" y="66" width="140" height="58" fill="#ffd24a" />
+          <path d="M216 66 L272 95 L216 124 Z" fill="#fff0c2" />
+          <path d="M254 86 L272 95 L254 104 Z" fill="#2c2f45" />
+          <path d="M112 92 q10 10 20 0 M158 92 q10 10 20 0" fill="none" />
+          <path d="M139 107 q6 5 12 0" fill="none" />
+        </g>
+        <g fill="none" stroke="#2f74bf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M196 38 h16 l-16 18 h16" />
+          <path d="M228 10 h22 l-22 25 h22" />
+        </g>
+      </svg>
+      <h1>잠깐 쉬고 다시 해 볼게요</h1>
+      <button type="button">다시 열기</button>
+    </section>
     <p class="guest-turn" role="alert"><b>태블릿을 가로로 돌려 주세요</b><span>돌려도 그대로면 화면 자동 회전을 켜거나 화면 나누기를 꺼 주세요</span></p>
     <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {})
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {})
